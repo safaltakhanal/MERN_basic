@@ -4,7 +4,12 @@
     border-radius: 4px;
     padding: 8px 16px;
     &.primary{
-        background:black;
+        background:var(--primary-color);
+        color:white;
+    }
+    
+    &.secondary{
+        background:var(--secondary-color);
         color:white;
     }
 
@@ -44,6 +49,10 @@
 
 .text-primary{
     color: var(--primary-color);
+}
+
+.text-white{
+    color: white;
 }
 
 .bg-primary{

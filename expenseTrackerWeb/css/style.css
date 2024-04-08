@@ -2,3 +2,15 @@ nav{
     height:80px;
     padding: 0 var(--wrapper);
 }
+
+section.features{
+    padding: 8vh var(--wrapper);
+
+    .text-area{
+        width: 33.33%
+    }
+
+    .content-area{
+        width:66.66%
+    }
+}
