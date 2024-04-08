@@ -20,10 +20,12 @@
     .santan{
         height:150px;
         width:150px;
+        position: absolute;
     }
 
     .red{
-        position: relative;
+        z-index: 2;
+        /* position: relative; */
         background:red;
     }
 
@@ -34,6 +36,7 @@
     .blue{
         top:16px;
         left:0; 
+        z-index: 1;
         position: sticky;
         background:blue;
     }
@@ -49,12 +52,12 @@
         <div class="bau">
             <div class="santan blue"></div>
             <div class="santan red"></div>
+            <div class="santan green"></div>
             <!-- <div class="santan green"></div> -->
         </div>
     </section>
 
     <section></section>
-
     <!-- absolute,fixed -->
     <!-- another layer -->
 </body>
