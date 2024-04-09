@@ -19,6 +19,10 @@ body{
     justify-content: space-between;
 }
 
+.justify-end {
+    justify-content: end;
+}
+
 .items-center {
     align-items: center;
 }
@@ -140,6 +144,11 @@ body{
 .px-3xl{
     padding-left: var(--3x);
     padding-right: var(--3x);
+}
+
+.px-wrapper{
+    padding-left: var(--wrapper);
+    padding-right: var(--wrapper);
 }
 
 .py-xs{
