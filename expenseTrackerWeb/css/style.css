@@ -1,6 +1,12 @@
 nav{
     height:80px;
     padding: 0 var(--wrapper);
+
+    @media (max-width: 500px) {
+        .nav-items{
+            display: none;
+        }
+    }
 }
 
 section.features{
@@ -11,7 +17,12 @@ section.features{
     }
 
     .content-area{
-        width:66.66%
+        width:66.66%;
+
+        .feature{
+            min-width: 200px;
+            flex-grow: 1;
+        }
     }
 }
 
@@ -53,5 +64,43 @@ section.testimonials{
         }
 
 
+    }
+}
+
+
+@media (max-width: 500px) {
+    section.hero{
+        .text-area{
+            text-align: center;
+        }
+        .image-area{
+            display: none;
+        }
+    }
+
+    section.features{
+        flex-direction: column;
+
+        .text-area, .content-area{
+            width:100%;
+        }
+    }
+    
+    section.join-us{
+        flex-direction: column;
+        .text-area, .image-area{
+            width: 100%;
+        }
+    }
+
+    section.testimonials{
+        .testimonial-area{
+            flex-direction: column;
+            .testimonial{
+                aspect-ratio: 16 / 9;
+                margin-bottom: 8px;
+                width: 100%;
+            }
+        }
     }
 }
