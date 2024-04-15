@@ -5,14 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+    .box{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .card{
+        padding: 8px 16px;
+        border-radius: 4px;
+        margin:4px;
+        box-shadow: 2px 2px 4px rgba(0,0,0,0.12);
+    }
+</style>
 <body>
     <div class="box"></div>
 </body>
 <script>
     // document.querySelector('.box').innerHTML = "hello";
     // while, do while, for loop
-    let a = 0;
-    let fruits = ['apple', 1, 3, false,'ball', 'cat', 'dog','egg', 'frog'];
+    // let a = 0;
+    // let fruits = ['zero','apple', 1, 3, false,'ball', 'cat', 'dog','egg', 'frog'];
 
     // while(a < fruits.length){
     //     // document.querySelector('.box').innerHTML += "<h1>" + a + ".hello" + "</h1>";
@@ -36,7 +48,7 @@
     // }
     
     fruits.forEach((fruit,i)=> {
-        document.querySelector('.box').innerHTML += `<h1>${i}.${fruit}`;
+        document.querySelector('.box').innerHTML += `<div class="card">${i}.${fruit}</div>`;
     })
     
     
