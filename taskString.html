@@ -14,7 +14,9 @@
     * {
         box-sizing: border-box;
     }
-
+    section.form-area {
+        padding: 5vh 12vw;
+    }
     section.tasks-area {
         padding: 5vh 12vw;
 
@@ -56,8 +58,9 @@
     </nav>
     <main>
         <section class="form-area">
+            <h1>Form area</h1>
             <form class="todo-form">
-                <input type="text" placeholder="Enter a task"/>
+                <input type="text" placeholder="Enter a task" name="title" />
                 <button type="submit">Add Task</button>
             </form>
         </section>
@@ -85,22 +88,42 @@
     ];
 
     // map, filter, findIndex, find, some, every
-   
-    const tasksString = tasks.map((task, i) => {
-        return `
+    const displayTasks = ()=>{
+        document.querySelector('.tasks').innerHTML = tasks.map((task, i) => `
              <div class="task">
                     <div class="task-title">${i}. ${task}</div>
                 </div>
-          `;
-    }).join('');
+          `
+    ).join('');
+    }
 
-    console.log(tasksString)
-    document.querySelector('.tasks').innerHTML = tasksString;
+    
+    const resetForm = ()=>{
+        document.querySelector('input[name="title"]').value = '';
+    }
+
+    displayTasks();
+
 
 
     const addTask =()=>{
-        console.log('something');
+       const title = document.querySelector('input[name="title"]').value;
+       if(value === ''){
+        alert('title should not be blank');
+        return;
+       }
+        //  tasks.push(value);
+        tasks = [...tasks, title];
+        // tasks = [...tasks, {
+        //     id: (new Date()).toString(),
+        //     title: title,
+        //     status: status
+        // }];
+        //    spread operator
+       displayTasks();
+       resetForm();
     }
+
 
 
     document.querySelector('form.todo-form')
