@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    section.tasks-area {
+        padding: 5vh 12vw;
+
+        .tasks {
+            display: flex;
+            flex-wrap: wrap;
+
+            .task {
+                width: 23.5%;
+                margin-right: 2%;
+                margin-bottom: 12px;
+                min-width: 150px;
+                padding: 8px;
+                border-radius: 4px;
+                box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.12);
+
+                &:nth-child(4n) {
+                    margin-right: 0;
+                }
+
+                .task-title {
+                    margin-bottom: 4px;
+                    font-weight: bold;
+                }
+
+                .task-status {
+                    border-radius: 30px;
+                    background: black;
+                    color: white;
+                    padding: 4px 12px;
+                }
+            }
+        }
+    }
+</style>
+
+<body>
+    <nav>
+    </nav>
+    <main>
+        <section class="form-area">
+            <form class="todo-form">
+                <input type="text" placeholder="Enter a task"/>
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+        <section class="tasks-area">
+            <h1>Tasks</h1>
+            <div class="tasks">
+
+            </div>
+        </section>
+    </main>
+</body>
+<script>
+
+    const tasks = [
+        'Task 1',
+        'Task 2',
+        'Task 3',
+        'Task 4',
+        'Task 5',
+        'Task 6',
+        'Task 7',
+        'Task 8',
+        'Task 9',
+        'Task 10',
+    ];
+
+    // map, filter, findIndex, find, some, every
+   
+    const tasksString = tasks.map((task, i) => {
+        return `
+             <div class="task">
+                    <div class="task-title">${i}. ${task}</div>
+                </div>
+          `;
+    }).join('');
+
+    console.log(tasksString)
+    document.querySelector('.tasks').innerHTML = tasksString;
+
+
+    const addTask =()=>{
+        console.log('something');
+    }
+
+
+    document.querySelector('form.todo-form')
+    .addEventListener('submit',(event)=>{
+        event.preventDefault();
+        addTask();
+    })
+</script>
+
+</html>

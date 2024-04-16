@@ -21,6 +21,58 @@
     <div class="box"></div>
 </body>
 <script>
+        const tasks = [
+        {
+            id: 1,
+            title: 'Task 1',
+            status: 'TODO'
+        },
+        {
+            id: 2,
+            title: 'Task 2',
+            status: 'TODO'
+        },
+        {
+            id: 3,
+            title: 'Task 3',
+            status: 'DONE'
+        },
+        {
+            id: 4,
+            title: 'Task 4',
+            status: 'IN PROGRESS'
+        },
+        {
+            id: 5,
+            title: 'Task 5',
+            status: 'DONE'
+        },
+        {
+            id: 6,
+            title: 'Task 6',
+            status: 'TODO'
+        },
+        {
+            id: 7,
+            title: 'Task 7',
+            status: 'IN PROGRESS'
+        },
+        {
+            id: 8,
+            title: 'Task 8',
+            status: 'TODO'
+        },
+        {
+            id: 9,
+            title: 'Task 9',
+            status: 'DONE'
+        },
+        {
+            id: 10,
+            title: 'Task 10',
+            status: 'TODO'
+        }
+    ];
     // document.querySelector('.box').innerHTML = "hello";
     // while, do while, for loop
     // let a = 0;
@@ -47,9 +99,32 @@
     //     document.querySelector('.box').innerHTML += `<h1>${fruit}`;
     // }
     
-    fruits.forEach((fruit,i)=> {
-        document.querySelector('.box').innerHTML += `<div class="card">${i}.${fruit}</div>`;
+    // const looper= (task,i) => {
+    //    console.log(task)
+    // }
+    // tasks.forEach(looper)
+
+    // const tasksWithName = tasks.map((task,i)=>{
+    //     // return {
+    //     //     // id: task.id,
+    //     //     name: task.title,
+    //     //     // status: task.status
+    //     // }
+    //     return task.title
+    // });
+
+    const filteredWithName = tasks.filter((task,i)=>{
+        return task.status === 'DONE'
     })
+
+    
+
+    console.log([1,2,3,4,5].reduce((total, accumulator)=>{
+        return total + accumulator
+    }, 0))
+    
+
+    
     
     
 </script>
