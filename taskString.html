@@ -81,7 +81,9 @@
             </form>
         </section>
         <section class="tasks-area">
-            <h1>Tasks</h1>
+            <h1>Tasks 
+                <!-- <div class="selected-index"></div> -->
+            </h1>
             <div class="tasks">
 
             </div>
@@ -89,6 +91,7 @@
     </main>
 </body>
 <script>
+    let selectedIndex = -1;
     let tasks = [
         'Create a todo list',
         'Add delete functionality',
@@ -103,6 +106,7 @@
                 <div class="task">
                     <div class="task-title">${i}. ${task}</div>
                     <button class="dark btn" onclick="deleteTask(${i})"> Delete</button>
+                    <button class=" btn" onclick="selectTask(${i})"> Edit</button>
                 </div>
           `
     ).join('');
@@ -111,6 +115,7 @@
     
     const resetForm = ()=>{
         document.querySelector('input[name="title"]').value = '';
+        selectedIndex=-1;
     }
 
     displayTasks();
@@ -121,7 +126,12 @@
         alert('Title should not be blank');
         return;
        }
-       tasks = [...tasks, title];
+
+       if(selectedIndex === -1){
+            tasks = [...tasks, title];
+        }else{
+            tasks[selectedIndex] = title;
+        }
        displayTasks();
        resetForm();
     }
@@ -131,7 +141,11 @@
         displayTasks();
     }
 
-
+    const selectTask = (arrayIndex) =>{
+        selectedIndex = arrayIndex;
+        document.querySelector('input[name="title"]').value= tasks[arrayIndex];
+        document.querySelector('.selected-index').innerHTML= arrayIndex;
+    }
 
     document.querySelector('form.todo-form')
     .addEventListener('submit',(event)=>{
