@@ -32,7 +32,11 @@
                 padding: 8px;
                 border-radius: 4px;
                 box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.12);
-
+                transition: .3s;
+                &:hover{
+                    transform: scale(1.02);
+                    background:rgba(0,0,0,0.12);
+                }
                 &:nth-child(4n) {
                     margin-right: 0;
                 }
@@ -48,6 +52,18 @@
                     color: white;
                     padding: 4px 12px;
                 }
+            }
+        }
+
+        .btn{
+            background:transparent;
+            border-radius: 4px;
+            padding: 4px 12px;
+            border:none;
+
+            &.dark{
+                background:black;
+                color:white;
             }
         }
     }
@@ -86,7 +102,7 @@
         document.querySelector('.tasks').innerHTML = tasks.map((task, i) => `
                 <div class="task">
                     <div class="task-title">${i}. ${task}</div>
-                    <button onclick="deleteTask(${i})"> Delete</button>
+                    <button class="dark btn" onclick="deleteTask(${i})"> Delete</button>
                 </div>
           `
     ).join('');
