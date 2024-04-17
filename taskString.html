@@ -73,25 +73,20 @@
     </main>
 </body>
 <script>
-
     let tasks = [
-        'Task 1',
-        'Task 2',
-        'Task 3',
-        'Task 4',
-        'Task 5',
-        'Task 6',
-        'Task 7',
-        'Task 8',
-        'Task 9',
-        'Task 10',
+        'Create a todo list',
+        'Add delete functionality',
+        'Integrate Edit functionality',
+        'Convert into objects',
+        'Implement CSS',
     ];
 
     // map, filter, findIndex, find, some, every
     const displayTasks = ()=>{
         document.querySelector('.tasks').innerHTML = tasks.map((task, i) => `
-             <div class="task">
+                <div class="task">
                     <div class="task-title">${i}. ${task}</div>
+                    <button onclick="deleteTask(${i})"> Delete</button>
                 </div>
           `
     ).join('');
@@ -104,24 +99,20 @@
 
     displayTasks();
 
-
-
     const addTask =()=>{
        const title = document.querySelector('input[name="title"]').value;
        if(title === ''){
-        alert('title should not be blank');
+        alert('Title should not be blank');
         return;
        }
-        //  tasks.push(title);
-        tasks = [...tasks, title];
-        // tasks = [...tasks, {
-        //     id: (new Date()).toString(),
-        //     title: title,
-        //     status: status
-        // }];
-        //    spread operator
+       tasks = [...tasks, title];
        displayTasks();
        resetForm();
+    }
+
+    const deleteTask = (arrayIndex) => {
+        tasks = tasks.filter((task, i)=> i !== arrayIndex);
+        displayTasks();
     }
 
 
