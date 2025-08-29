@@ -31,9 +31,10 @@
                 border-radius: 4px;
                 box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.12);
 
-                &:nth-child(4n){
+                &:nth-child(4n) {
                     margin-right: 0;
                 }
+
                 .task-title {
                     margin-bottom: 4px;
                     font-weight: bold;
@@ -54,16 +55,28 @@
     <nav>
     </nav>
     <main>
+        <section class="form-area">
+            <h1>Form area</h1>
+            <form class="todo-form">
+                <input type="text" placeholder="Enter a task" name="title" />
+                <select name="status">
+                    <option value="TODO">TODO</option>
+                    <option value="IN PROGRESS">IN PROGRESS</option>
+                    <option value="DONE">DONE</option>
+                </select>
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
         <section class="tasks-area">
             <h1>Tasks</h1>
             <div class="tasks">
-              
+
             </div>
         </section>
     </main>
 </body>
 <script>
-    const tasks = [
+    let tasks = [
         {
             id: 1,
             title: 'Task 1',
@@ -116,15 +129,43 @@
         }
     ];
 
-// map, filter, findIndex, find, some, every
-    tasks.forEach((task, i)=>{
-          document.querySelector('.tasks').innerHTML+=`
+    // map, filter, findIndex, find, some, every
+    const displayTasks = () => {
+        document.querySelector('.tasks').innerHTML = tasks.map((task, i) => {
+            return `
               <div class="task">
-                    <div class="task-title">${task.id}. ${task.title}</div>
+                    <div class="task-title">${task.title}</div>
                     <div class="task-status">${task.status}</div>
                 </div>
           `;
+        }).join('');
+    }
+
+    const addTask = ()=>{
+        const title = document.querySelector('input[name="title"]').value;
+        const status = document.querySelector('select[name="status"]').value;
+
+        if(title === ''){
+            alert("title cannnot be blank");
+        }
+        
+        const newTask = {
+            id: (new Date()).toString(),
+            title: title,
+            status: status
+        }
+
+        tasks = [...tasks, newTask];
+        displayTasks();
+    }
+
+    document.querySelector('form')
+        .addEventListener('submit', (event)=>{
+            event.preventDefault();
+            addTask();
     })
+   
+
 </script>
 
 </html>
